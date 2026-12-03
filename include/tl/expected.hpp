@@ -722,12 +722,14 @@ struct expected_operations_base : expected_storage_base<T, E> {
   using expected_storage_base<T, E>::expected_storage_base;
 
   template <class... Args> void construct(Args &&...args) noexcept {
-    new (std::addressof(this->m_val)) T(std::forward<Args>(args)...);
+    ::new (const_cast<void *>(static_cast<const volatile void *>(
+        std::addressof(this->m_val)))) T(std::forward<Args>(args)...);
     this->m_has_val = true;
   }
 
   template <class Rhs> void construct_with(Rhs &&rhs) noexcept {
-    new (std::addressof(this->m_val)) T(std::forward<Rhs>(rhs).get());
+    ::new (const_cast<void *>(static_cast<const volatile void *>(
+        std::addressof(this->m_val)))) T(std::forward<Rhs>(rhs).get());
     this->m_has_val = true;
   }
 

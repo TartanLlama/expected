@@ -54,8 +54,8 @@ The interface is the same as `std::expected` as proposed in [p0323r3](http://www
 - `and_then`: like `map`, but for operations which return a `tl::expected`.
   * `tl::expected<ast, fail_reason> parse (const std::string& s);`
   * `tl::expected<ast, fail_reason> exp_ast = exp_string.and_then(parse);`
-- `or_else`: calls some function if there is no value stored.
-  * `exp.or_else([] { throw std::runtime_error{"oh no"}; });`
+- `or_else`: calls some function with the stored error if there is no value stored.
+  * `auto handled = exp_int.or_else([](const std::error_code&) { throw std::runtime_error{"oh no"}; });`
 
 p0323r3 specifies calling `.error()` on an expected value, or using the `*` or `->` operators on an unexpected value, to be undefined behaviour. In this implementation it causes an assertion failure. The implementation of assertions can be overridden by defining the macro `TL_ASSERT(boolean_condition)` before #including <tl/expected.hpp>; by default, `assert(boolean_condition)` from the `<cassert>` header is used. Note that correct code would not rely on these assertions.
 
